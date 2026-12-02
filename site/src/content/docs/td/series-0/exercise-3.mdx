@@ -1,0 +1,82 @@
+---
+title: Exercise 3 — Pointer parameters
+description: Content of the list L = {1, 2, 3} after each procedure, with I/ and IO/ pointer parameters.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Consider the following procedures, where Plist is a pointer to a node of a list of integers:
+
+```text
+Procedure modifList1(I/ L :Plist) ;
+Begin
+    While L≠Nil Do
+        L^.Data ← 2*L^.Data ;
+        L ← L^.Next ;
+    Endwhile ;
+End ;
+
+Procedure modifList2(IO/ L :Plist) ;
+Begin
+    While L≠Nil Do
+        L^.Data ← 2*L^.Data ;
+        L ← L^.Next ;
+    Endwhile ;
+End ;
+
+Procedure modifList3(IO/ L :Plist) ;
+Var V :Plist ;
+Begin
+    V ← L ;
+    While V≠Nil Do
+        V^.Data ← 2*V^.Data ;
+        V ← V^.Next ;
+    Endwhile ;
+End ;
+
+Procedure NextList1(I/ L :Plist) ;
+Begin
+    If L≠Nil Then
+        L ← L^.Next ;
+    Endif ;
+End ;
+
+Procedure NextList2(IO/ L :Plist) ;
+Begin
+    If L≠Nil Then
+        L ← L^.Next ;
+    Endif ;
+End ;
+```
+
+Consider the list **L** = \{1, 2, 3\}. Provide the content of the list **L** after the execution of each of the
+procedures below.
+
+## Solution
+
+<Solution>
+
+`Exercise_3.hpp` writes the five procedures in C++. An `I/` parameter becomes `Node *Head` (the procedure
+gets a copy of the pointer) and an `IO/` parameter becomes `Node *&Head` (a reference to the caller's
+pointer), except `modifList3`, which takes `Node *Head`. The file has no `main`, so each row below is one
+procedure called on a fresh list L = \{1, 2, 3\}.
+
+| Procedure | List **L** after the call | Why |
+| :--- | :--- | :--- |
+| `modifList1(Node *Head)` | \{2, 4, 6\} | Only the copy of the pointer moves, but the nodes it doubles are the caller's nodes. L still points to the first node. |
+| `modifList2(Node *&Head)` | Nil (empty) | The values are doubled, and the loop moves L itself until it is `nullptr`. The nodes \{2, 4, 6\} still exist but L no longer reaches them. |
+| `modifList3(Node *Head)` | \{2, 4, 6\} | The walk uses the local pointer `V`, so `Head` never moves. |
+| `NextList1(Node *Head)` | Undefined: L points to a deleted node | The function deletes the first node (`delete V`) and moves only its local copy of `Head`. The caller's L still holds the address of the freed node. |
+| `NextList2(Node *&Head)` | \{2, 3\} | The first node is deleted and L itself moves to the second node. |
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_3.hpp" />
+
+The file also declares the `Node` structure (used again in [Exercise 4](/td/series-0/exercise-4/)), a
+`ShowList` procedure to display a list, and `CreatingList` to build one in FIFO order.
+
+</Solution>

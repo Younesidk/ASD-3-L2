@@ -1,0 +1,31 @@
+---
+title: Exercise 2 — Linked lists
+description: Recursive functions on a list of integers — reverse display, sum of the first K, sum of the last K.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let **L** be a list of integers; write the following recursive functions:
+
+1. Display the elements of **L** in the reverse order.
+2. Calculate the sum of the first **K** elements.
+3. Calculate the sum of the last **K** elements.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-2.cpp" />
+
+| Sub-question | Function in `Lab4-2.cpp` |
+| :--- | :--- |
+| 1 | `void DisplaySLL(Node *Head)` |
+| 2 | `int SumFirst(Node *Head, int K)` |
+| 3 | `int SumLast(Node *Head, int K, int Length)`, which takes the length of the list as a parameter |
+
+</Solution>

@@ -1,0 +1,35 @@
+---
+title: Exercise 3 — Stacks
+description: Recursive InsertBottom and ReverseStack on a stack of integers.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let **S** be a stack of integers,
+
+1. Write a **recursive** procedure **InsertBottom** to insert a value **V** at the bottom of the stack.
+2. Using the procedure **InsertBottom**, write a **recursive** procedure **ReverseStack** to reverse
+   the elements of a stack.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-3.c" />
+
+| Sub-question | Procedure in `Lab4-3.c` |
+| :--- | :--- |
+| 1 | `void InsertBottom(Stack *S, TypeElm V)` |
+| 2 | `void ReverseStack(Stack *S)` |
+
+**Helper library.** `Lab4-3.c` includes the stack and queue library below, which provides `Stack`, `TypeElm`, `InitStack`,
+`Push`, `Pop` and `isSEmpty`.
+
+<SolutionFile file="TP Exercices/TP Lab 4/LibStackQueue.c" />
+
+</Solution>

@@ -1,0 +1,40 @@
+---
+title: Exercise 1 — SLL
+description: Singly linked list — LIFO/FIFO creation, display, delete a value, delete duplicates, prefix check.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+1. Write a function **CreateLifoSLL** to create a Singly Linked List of **n** random integers
+   using LIFO policy.
+2. Write a function **CreateFifoSLL** to create a Singly Linked List of **n** random integers
+   using FIFO policy.
+3. Write a function **DisplaySLL** to display the elements of a SLL.
+4. Write a function **DeleteValueSLL** to delete a specific value **V** from a SLL.
+5. Write a function **DeleteDuplicate** to delete all duplicate values (we keep one occurrence
+   of each value).
+6. Write a function **isPrefix** to check if a list L1 is a prefix of another list L2.
+7. Write a program that uses all the previous functions.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main.c" />
+
+| Sub-question | Function in `main.c` |
+| :--- | :--- |
+| 1 | `Node* CreateLifoSLL(int n)` |
+| 2 | `Node* CreateFifoSLL(int n)` |
+| 3 | `void DisplaySLL(Node* H)` |
+| 4 | `void DeleteValueSLL(Node** H, int V)` |
+| 5 | `void DeleteDuplicate(Node* H)` |
+| 6 | `int isPrefix(Node* L1, Node* L2)` (returns 1 or 0) |
+| 7 | `int main()` |
+
+</Solution>

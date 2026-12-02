@@ -1,0 +1,39 @@
+---
+title: Exercise 4 — Palindrome words
+description: A list of words, a Palindrome function, DetachPal and ListPal.
+sidebar:
+  order: 4
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let **L** be a list of words of maximal size 25 characters.
+
+1. Provide the declaration of this list.
+2. Write a function **Palindrome** to check if a given word is palindrome.
+3. Write a procedure **DetachPal** that provides the address of the first palindrome word of the list **L** and
+   removes it from the list without **deleting it**.
+4. Using the procedure **DetachPal**, write a procedure **ListPal** to create a list **LP** containing all the
+   palindrome words of the list **L** in the inverse order of their appearing in the list **L** (**without creating
+   a new list**).
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_4.cpp" />
+
+| Sub-question | Answered by |
+| :--- | :--- |
+| 1. Declaration | `struct Node` (fields `Data`, `Word`, `next`), declared in `Exercise_3.hpp` and included at the top of the file. See [Exercise 3](/td/series-0/exercise-3/). |
+| 2. **Palindrome** | `bool Palindrome(string Word1)` |
+| 3. **DetachPal** | `Node *DetachPal(Node *Head)`: returns the detached node, or `nullptr` if there is no palindrome. |
+| 4. **ListPal** | `void ListPal(Node *&Head, Node *&NewHead)`: `NewHead` is the list **LP**, built by pushing each detached node at its head. |
+
+`main` builds the list with `CreatingList` from `Exercise_3.hpp`, calls `ListPal`, then prints the
+remaining list and the palindrome list.
+
+</Solution>

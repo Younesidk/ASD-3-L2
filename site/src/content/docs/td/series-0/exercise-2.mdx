@@ -1,0 +1,25 @@
+---
+title: Exercise 2 — Deleting null values
+description: Delete all the null values from a one-dimension array of N ≤ 100 integers.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Let T be a one-dimension array containing N integers (where N ≤ 100). Write an algorithm to delete all
+the null values from the array T.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_2.cpp" />
+
+The `while (j != N)` loop reads every element with `j` and copies each non-null one to position `i`;
+the new size is `N = i`.
+
+</Solution>

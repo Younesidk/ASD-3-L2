@@ -1,0 +1,31 @@
+---
+/**
+ * Shows one solution file from the repository, read at build time.
+ *
+ * Usage: <SolutionFile file="TP Exercices/TP Lab 2/main.c" />
+ * `file` is the path relative to the repository root (the folder above `site/`).
+ */
+import { Code } from '@astrojs/starlight/components';
+
+interface Props {
+	file: string;
+}
+
+// Every C/C++ source in the TD and TP folders, imported as raw text.
+// New series/labs are picked up automatically.
+const sources = import.meta.glob<string>(
+	['../../../TD Exercices/**/*.{c,cpp,hpp}', '../../../TP Exercices/**/*.{c,cpp,hpp}'],
+	{ query: '?raw', import: 'default', eager: true }
+);
+
+const { file } = Astro.props;
+const code = sources[`../../../${file}`];
+if (code === undefined) {
+	throw new Error(`SolutionFile: "${file}" was not found in the repository.`);
+}
+
+const title = file.split('/').pop();
+const lang = file.endsWith('.c') ? 'c' : 'cpp';
+---
+
+<Code code={code} lang={lang} title={title} />

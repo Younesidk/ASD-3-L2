@@ -1,0 +1,33 @@
+---
+title: Exercise 1 — Integers
+description: Recursive functions on integers — even digits, binary to decimal, GCD, LCM.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+Write the following recursive functions:
+
+1. Display the even digits of an integer **n** from right to left.
+2. Convert a binary number to its decimal equivalent.
+3. Calculate the **GCD** of two positive integers.
+4. Calculate the **LCM** of two positive integers.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 4/Lab4-1.cpp" />
+
+| Sub-question | Function in `Lab4-1.cpp` |
+| :--- | :--- |
+| 1 | `void DisplayReverse(int n)` |
+| 2 | `int BinaryToDecimal(int n)` (the binary number is written as a decimal integer, e.g. `101`) |
+| 3 | `int GCD(int A, int B)` (by subtraction), and a second version `int GCD2(int A, int B)` (by remainder) |
+| 4 | `int LCM(int A, int B)`, which uses `GCD` |
+
+</Solution>

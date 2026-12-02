@@ -1,0 +1,37 @@
+---
+title: Exercise 1 — Cubic root
+description: Iterative computation of the cubic root of a real number A ≥ 0.
+sidebar:
+  order: 1
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+To perform the cubic root of a real number $A \ge 0$ we can use the following iterative method: We take
+an initial value $x_1 = A/3$ then we search for successive items $x_2, x_3, \ldots$ of the sequence defined by:
+
+$$
+x_{n+1} = \frac{2x_n + \dfrac{A}{x_n^2}}{3}
+$$
+
+After each iteration, we compare $x_{n+1}$ to $x_n$ and we stop the process when $|x_{n+1} - x_n| < 10^{-6}$.
+In this case, $x_n$ represents the cubic root of $A$. Write an algorithm to provide the cubic root of a real
+number $A$ using the described method below.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TD Exercices/ASD-3-Serie-0/Exercise_1.cpp" />
+
+| In the question | In `Exercise_1.cpp` |
+| :--- | :--- |
+| $A \ge 0$ | the `do … while (A < 0)` input loop; $A = 0$ is answered directly |
+| $x_1 = A/3$ | `x_new = A / 3.0` |
+| $x_{n+1} = \left(2x_n + A/x_n^2\right)/3$ | `x_new = ((2 * x_old) + (A / (x_old * x_old))) / 3.0` |
+| stop when $\lvert x_{n+1} - x_n\rvert < 10^{-6}$ | loop continues while `fabs(x_new - x_old) >= 0.000001` |
+
+</Solution>

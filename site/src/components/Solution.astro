@@ -1,0 +1,53 @@
+---
+/**
+ * Hides everything under an exercise's "## Solution" heading until the reader clicks "Show solution".
+ *
+ * Usage (keep the blank lines so Markdown inside is still parsed):
+ *
+ * <Solution>
+ *
+ * <SolutionFile file="..." />
+ *
+ * | Sub-question | Function |
+ *
+ * </Solution>
+ */
+---
+
+<details class="solution">
+	<summary>
+		<span class="when-closed">Show solution</span>
+		<span class="when-open">Hide solution</span>
+	</summary>
+	<div class="solution-body">
+		<slot />
+	</div>
+</details>
+
+<style>
+	.solution {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0;
+	}
+	.solution > summary {
+		cursor: pointer;
+		padding: 0.75rem 1rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		user-select: none;
+	}
+	.solution[open] > summary {
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.solution .when-open,
+	.solution[open] .when-closed {
+		display: none;
+	}
+	.solution[open] .when-open {
+		display: inline;
+	}
+	.solution-body {
+		padding: 0 1rem 1rem;
+	}
+</style>

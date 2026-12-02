@@ -1,0 +1,37 @@
+---
+title: Exercise 2 — DLL
+description: Doubly linked list — FIFO creation, display, delete a value, right rotation, suffix check.
+sidebar:
+  order: 2
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+1. Write a function **CreateFifoDLL** to create a Doubly Linked List of **n** random integers
+   using FIFO policy.
+2. Write a function **DisplayDLL** to display the elements of a SLL.
+3. Write a function **DeleteValueDLL** to delete a specific value **V** from a SLL.
+4. write a procedure **RightRotation** which shifts the elements of a DLL one position to the
+   right and puts the last element back at the top of the list.
+5. Write a function **isSuffix** to check if a list L1 is a suffix of another list L2.
+6. Write a program that uses all the previous functions.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main2.c" />
+
+| Sub-question | Function in `main2.c` |
+| :--- | :--- |
+| 1 | `DNode* CreateFifoDLL(int n)` |
+| 2 | `void DisplayDLL(DNode* H)` |
+| 3 | `void DeleteValueDLL(DNode** H, int V)` |
+| 4 | `void RightRotation(DNode** H)` |
+| 5 | `int isSuffix(DNode* L1, DNode* L2)` (returns 1 or 0) |
+| 6 | `int main()` |
+
+</Solution>

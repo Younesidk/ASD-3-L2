@@ -1,0 +1,44 @@
+---
+title: Exercise 3 — CLL
+description: Circular linked list — evolution of a word over the letters A, B and C.
+sidebar:
+  order: 3
+---
+
+import SolutionFile from '../../../../components/SolutionFile.astro';
+import Solution from '../../../../components/Solution.astro';
+
+## Question
+
+We want to build a word based on the three letters A, B and C by respecting the following rules:
+At the beginning (at step 0) the word is reduced to A. Then at each step of evolution:
+
+- **A** is transformed into **B A C**,
+- **B** is transformed into **C A B**,
+- **C** is deleted.
+
+**Example**:
+
+| Step 0 | Step 1 | Step 2 | Step 3 | |
+| :---: | :---: | :---: | :---: | :---: |
+| A | BAC | CAB BAC | BAC CAB CAB BAC | … |
+
+We want to know the word at a given step ***n***. Using a Circular Linked List, where each node
+contains a letter (A, B, or C).
+
+1. Write a procedure **DisplayCLL** to display the elements of this list.
+2. Write a program that tracks the evolution of the word and displays the constructed word at
+   each step.
+
+## Solution
+
+<Solution>
+
+<SolutionFile file="TP Exercices/TP Lab 2/main3.c" />
+
+| Sub-question | Answered by |
+| :--- | :--- |
+| 1 | `void DisplayCLL(CNode* H)` |
+| 2 | `int main()`, which calls `CNode* NextStep(CNode* H)` to build the word of the next step and `FreeCLL` to free the previous one. It runs `steps = 3` steps. |
+
+</Solution>
