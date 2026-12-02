@@ -73,3 +73,4 @@ ASD3-L2/
 | **`Exercise_3.hpp`** | Pointers & Parameter Passing | Tracing list mutations and pointer traversal across pass-by-value (`I/`) vs. pass-by-reference (`IO/`) procedures |
 | **`Exercise_4.cpp`** | Linked Lists & Strings | Declaration of a word list (max 25 chars), `Palindrome` check, `DetachPal` node extraction, and building `LP` in inverse order |
 
+im Contributing
